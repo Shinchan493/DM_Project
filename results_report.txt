@@ -1,0 +1,146 @@
+================================================================================
+  TIME-SERIES BINARY CLASSIFICATION — RESULTS REPORT
+  Generated: 2026-03-16 22:58:00
+================================================================================
+
+DATASET SUMMARY
+----------------------------------------
+  Training files     : 2473 (with class '1': 1862)
+  Training samples   : 1,233,209 (Class 0: 1,095,815 [88.86%], Class 1: 137,394 [11.14%])
+  Test files         : 586 (with class '1': 439)
+  Test samples       : 287,813 (Class 0: 255,077 [88.63%], Class 1: 32,736 [11.37%])
+
+  Training windows   : 45,664 (Class 0: 41,632 [91.17%], Class 1: 4,032 [8.83%])
+  Test windows       : 10,641 (Class 0: 9,689 [91.05%], Class 1: 952 [8.95%])
+
+  Feature vector size: 81 features per window (9 channels x 9 statistical features)
+
+DATA BALANCING: NearMiss-3
+----------------------------------------
+  Before: Class 0 = 41,632, Class 1 = 4,032 (ratio 10.33:1)
+  After : Class 0 = 3,716,  Class 1 = 4,032 (ratio 0.92:1)
+  All minority class samples preserved.
+
+================================================================================
+  RESULTS: WITHOUT Data Balancing
+================================================================================
+
+  Classifier               TP     TN     FP     FN       F1  Bal.Acc
+  ------------------------------------------------------------------------
+  Random Forest           803   9600     89    149   0.8709   0.9172
+  XGBoost                 827   9604     85    125   0.8873   0.9300
+  SVM (RBF)               844   9587    102    108   0.8894   0.9380
+  KNN                     699   9631     58    253   0.8180   0.8641
+
+  Random Forest
+  ----------------------------------------
+  TP: 803  TN: 9600  FP: 89  FN: 149
+  F1 Score: 0.8709  Balanced Accuracy: 0.9172
+  Best Params: {'n_estimators': 100, 'min_samples_split': 5, 'max_depth': None}
+  CV F1 Score: 0.8815
+  Confusion Matrix:
+    Predicted ->   0      1
+    Actual 0   [ 9600     89]
+    Actual 1   [  149    803]
+
+  XGBoost
+  ----------------------------------------
+  TP: 827  TN: 9604  FP: 85  FN: 125
+  F1 Score: 0.8873  Balanced Accuracy: 0.9300
+  Best Params: {'n_estimators': 200, 'max_depth': 10, 'learning_rate': 0.1}
+  CV F1 Score: 0.8940
+  Confusion Matrix:
+    Predicted ->   0      1
+    Actual 0   [ 9604     85]
+    Actual 1   [  125    827]
+
+  SVM (RBF)
+  ----------------------------------------
+  TP: 844  TN: 9587  FP: 102  FN: 108
+  F1 Score: 0.8894  Balanced Accuracy: 0.9380
+  Best Params: {'gamma': 'scale', 'C': 10}
+  CV F1 Score: 0.8932
+  Confusion Matrix:
+    Predicted ->   0      1
+    Actual 0   [ 9587    102]
+    Actual 1   [  108    844]
+
+  KNN
+  ----------------------------------------
+  TP: 699  TN: 9631  FP: 58  FN: 253
+  F1 Score: 0.8180  Balanced Accuracy: 0.8641
+  Best Params: {'weights': 'distance', 'n_neighbors': 3, 'metric': 'manhattan'}
+  CV F1 Score: 0.8456
+  Confusion Matrix:
+    Predicted ->   0      1
+    Actual 0   [ 9631     58]
+    Actual 1   [  253    699]
+
+================================================================================
+  RESULTS: WITH Data Balancing (NearMiss-3)
+================================================================================
+
+  Classifier               TP     TN     FP     FN       F1  Bal.Acc
+  ------------------------------------------------------------------------
+  Random Forest           860   9483    206     92   0.8523   0.9411
+  XGBoost                 865   9522    167     87   0.8720   0.9457
+  SVM (RBF)               851   9261    428    101   0.7629   0.9249
+  KNN                     766   9579    110    186   0.8381   0.8966
+
+  Random Forest
+  ----------------------------------------
+  TP: 860  TN: 9483  FP: 206  FN: 92
+  F1 Score: 0.8523  Balanced Accuracy: 0.9411
+  Best Params: {'n_estimators': 100, 'min_samples_split': 5, 'max_depth': None}
+  CV F1 Score: 0.9022
+  Confusion Matrix:
+    Predicted ->   0      1
+    Actual 0   [ 9483    206]
+    Actual 1   [   92    860]
+
+  XGBoost
+  ----------------------------------------
+  TP: 865  TN: 9522  FP: 167  FN: 87
+  F1 Score: 0.8720  Balanced Accuracy: 0.9457
+  Best Params: {'n_estimators': 200, 'max_depth': 10, 'learning_rate': 0.1}
+  CV F1 Score: 0.9064
+  Confusion Matrix:
+    Predicted ->   0      1
+    Actual 0   [ 9522    167]
+    Actual 1   [   87    865]
+
+  SVM (RBF)
+  ----------------------------------------
+  TP: 851  TN: 9261  FP: 428  FN: 101
+  F1 Score: 0.7629  Balanced Accuracy: 0.9249
+  Best Params: {'gamma': 'scale', 'C': 10}
+  CV F1 Score: 0.9051
+  Confusion Matrix:
+    Predicted ->   0      1
+    Actual 0   [ 9261    428]
+    Actual 1   [  101    851]
+
+  KNN
+  ----------------------------------------
+  TP: 766  TN: 9579  FP: 110  FN: 186
+  F1 Score: 0.8381  Balanced Accuracy: 0.8966
+  Best Params: {'weights': 'distance', 'n_neighbors': 5, 'metric': 'manhattan'}
+  CV F1 Score: 0.8668
+  Confusion Matrix:
+    Predicted ->   0      1
+    Actual 0   [ 9579    110]
+    Actual 1   [  186    766]
+
+################################################################################
+  COMPARATIVE SUMMARY
+################################################################################
+
+  Classifier                --- Without Balancing ---         --- With Balancing ---
+                               F1    Bal.Acc     |         F1    Bal.Acc
+  ---------------------------------------------------------------------------
+  Random Forest            0.8709     0.9172     |     0.8523     0.9411
+  XGBoost                  0.8873     0.9300     |     0.8720     0.9457
+  SVM (RBF)                0.8894     0.9380     |     0.7629     0.9249
+  KNN                      0.8180     0.8641     |     0.8381     0.8966
+
+  Total execution time: 1410.7 seconds (23.5 min)

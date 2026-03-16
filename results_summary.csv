@@ -1,0 +1,9 @@
+Classifier,Scenario,TP,TN,FP,FN,F1_Score,Balanced_Accuracy,Best_CV_F1,Best_Parameters
+Random Forest,Without Balancing,803,9600,89,149,0.8709,0.9172,0.8815,"{'n_estimators': 100, 'min_samples_split': 5, 'max_depth': None}"
+XGBoost,Without Balancing,827,9604,85,125,0.8873,0.9300,0.8940,"{'n_estimators': 200, 'max_depth': 10, 'learning_rate': 0.1}"
+SVM (RBF),Without Balancing,844,9587,102,108,0.8894,0.9380,0.8932,"{'gamma': 'scale', 'C': 10}"
+KNN,Without Balancing,699,9631,58,253,0.8180,0.8641,0.8456,"{'weights': 'distance', 'n_neighbors': 3, 'metric': 'manhattan'}"
+Random Forest,With Balancing,860,9483,206,92,0.8523,0.9411,0.9022,"{'n_estimators': 100, 'min_samples_split': 5, 'max_depth': None}"
+XGBoost,With Balancing,865,9522,167,87,0.8720,0.9457,0.9064,"{'n_estimators': 200, 'max_depth': 10, 'learning_rate': 0.1}"
+SVM (RBF),With Balancing,851,9261,428,101,0.7629,0.9249,0.9051,"{'gamma': 'scale', 'C': 10}"
+KNN,With Balancing,766,9579,110,186,0.8381,0.8966,0.8668,"{'weights': 'distance', 'n_neighbors': 5, 'metric': 'manhattan'}"
