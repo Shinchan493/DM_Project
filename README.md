@@ -1,5 +1,7 @@
 # Time-Series Binary Classification Pipeline
 
+**GitHub Repository:** [https://github.com/Shinchan493/DM_Project](https://github.com/Shinchan493/DM_Project)
+
 ## Project Overview
 
 A modular Python pipeline for binary classification of time-series IMU sensor data (100 Hz sampling rate). The dataset contains accelerometer, gyroscope, and Euler angle readings with highly imbalanced labels (fall detection). The pipeline compares 4 supervised classifiers with and without data balancing.

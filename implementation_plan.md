@@ -1,5 +1,7 @@
 # Time Series Classification Pipeline — Implementation Plan
 
+**GitHub Repository:** [https://github.com/Shinchan493/DM_Project](https://github.com/Shinchan493/DM_Project)
+
 Binary classification of time-series IMU sensor data (100 Hz) with class imbalance handling, sliding window feature extraction, and comparative analysis using 4 supervised classifiers.
 
 ## Proposed Changes
