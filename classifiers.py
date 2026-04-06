@@ -24,10 +24,10 @@ from xgboost import XGBClassifier
 
 
 # Number of folds for Stratified K-Fold CV
-N_FOLDS = 5
+N_FOLDS = 3
 RANDOM_STATE = 42
 # Number of random parameter combinations to try per classifier
-N_ITER = 8
+N_ITER = 3
 
 
 def get_classifier_configs():
@@ -134,9 +134,12 @@ def train_and_evaluate(X_train, y_train, X_test, y_test, configs=None):
 
     cv = StratifiedKFold(n_splits=N_FOLDS, shuffle=True, random_state=RANDOM_STATE)
     results = {}
+    
+    total_configs = len(configs)
 
-    for name, config in configs.items():
-        print(f"\n    Training {name}...", flush=True)
+    for idx, (name, config) in enumerate(configs.items(), 1):
+        progress = (idx - 1) / total_configs * 100
+        print(f"\n    [{progress:5.1f}%] Training {name}...", flush=True)
 
         search = RandomizedSearchCV(
             estimator=config['pipeline'],

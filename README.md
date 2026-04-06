@@ -44,9 +44,8 @@ For each of the 9 sensor channels, 9 statistical features are computed:
 
 | Decision | Rationale |
 |---|---|
-| **Method: NearMiss-3 undersampling** | Reduces majority class while preserving ALL minority class samples (satisfies the constraint: no removal or upsampling of class '1') |
-| **Why NearMiss-3** (not NearMiss-1 or 2) | NearMiss-3 selects majority samples that are closest to their nearest minority neighbors, preserving the most informative boundary majority samples and discarding easy-to-classify ones. This results in a harder but more discriminative training set |
-| **Fallback: RandomUnderSampler** | If NearMiss is too slow due to dataset size, random undersampling is used as a fallback |
+| **Method: Transition-based undersampling** | Reduces majority class while preserving ALL minority class samples (satisfies the constraint: no removal or upsampling of class '1') |
+| **Why Transition-based** | It selects majority samples that are within approximately 2 seconds (±8 windows) of any transition period (minority class). This focuses the model on the most difficult 'boundary' samples right before and after a fall/event, and discards the continuous, uninformative majority periods. |
 | **No SMOTE/oversampling** | Explicitly prohibited by the problem constraints ("minority class should not be up-sampled") |
 | **No minority removal** | Explicitly prohibited ("any of the minority class data should not be removed") |
 
@@ -96,7 +95,7 @@ Assignment/
 ├── main.py                 # Main pipeline orchestrator
 ├── data_loader.py          # CSV data loading from folder structure
 ├── feature_extraction.py   # Sliding window + statistical feature extraction
-├── data_balancing.py       # NearMiss-3 undersampling
+├── data_balancing.py       # Custom transition-based (+/- 2s) undersampling
 ├── classifiers.py          # 4 classifiers with hyperparameter tuning
 ├── evaluation.py           # Metrics computation and formatted output
 ├── README.md               # This file
@@ -118,7 +117,6 @@ pip install numpy pandas scikit-learn xgboost imbalanced-learn scipy
 ### Execute
 
 ```bash
-cd "c:\Users\BIT\College\Semester-6\Data Mining\Assignment"
 python main.py
 ```
 

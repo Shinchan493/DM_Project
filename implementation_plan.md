@@ -6,13 +6,13 @@ Binary classification of time-series IMU sensor data (100 Hz) with class imbalan
 
 ### Project Structure
 
-All code will be placed in `c:\Users\BIT\College\Semester-6\Data Mining\Assignment\`:
+All code will be placed in `c:\Users\BIT\Desktop\DM Project\Data-Mining-Assignment\`:
 
 ```
 Assignment/
 ├── data_loader.py          # [NEW] Load CSV files from folder structure
 ├── feature_extraction.py   # [NEW] Sliding window + statistical feature computation
-├── data_balancing.py       # [NEW] NearMiss-3 undersampling of majority class
+├── data_balancing.py       # [NEW] Transition-based (+/-2s) undersampling
 ├── classifiers.py          # [NEW] 4 classifiers with hyperparameter tuning
 ├── evaluation.py           # [NEW] Metrics: TP, TN, FP, FN, F1, balanced accuracy
 ├── main.py                 # [NEW] Main orchestrator pipeline
@@ -38,8 +38,7 @@ Assignment/
 
 #### [NEW] `data_balancing.py`
 - **Constraint**: Cannot remove minority class ('1') rows and cannot upsample them
-- **Approach**: Use **NearMiss-3** (under-sampling of majority class) — it selects majority samples closest to nearest minority samples. This preserves ALL minority class windows and only reduces majority class windows
-- Fall back to random undersampling if NearMiss is too slow
+- **Approach**: Use **Transition-based** (undersampling of majority class) — it selects majority samples within ±2 seconds (±8 windows) of nearest minority samples. This targets the boundary transitions right before/after the minority event, disregarding continuous majority periods.
 
 #### [NEW] `classifiers.py`
 Four supervised classifiers chosen for diversity:
@@ -63,7 +62,7 @@ Pipeline flow:
 1. Load training and test data
 2. Apply sliding window → extract features → label windows
 3. **Run 1**: Train & evaluate all 4 classifiers WITHOUT balancing
-4. Apply NearMiss-3 undersampling to training data
+4. Apply Transition-based undersampling (+/- 2s) to training data
 5. **Run 2**: Train & evaluate all 4 classifiers WITH balancing
 6. Print comparative results table
 
@@ -77,7 +76,6 @@ Documents all decisions and assumptions.
 ### Automated Tests
 Run the pipeline end-to-end:
 ```bash
-cd "c:\Users\BIT\College\Semester-6\Data Mining\Assignment"
 python main.py
 ```
 This should:

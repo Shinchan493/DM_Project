@@ -8,32 +8,30 @@ Constraints:
   - No upsampling of minority class
 
 Approach:
-  NearMiss-3 undersampling of the majority class. This selects majority
-  samples that are closest to the nearest minority samples, preserving
-  all minority class windows and only reducing majority class count.
-  
-  Falls back to RandomUnderSampler if NearMiss is too slow or errors out.
+  Custom undersampling of the majority class. This selects majority
+  samples that are within approximately 2 seconds before and after
+  any transition period (minority class).
 """
 
 import numpy as np
-from imblearn.under_sampling import NearMiss, RandomUnderSampler
 
-
-def apply_nearmiss_undersampling(X, y, version=3, n_neighbors=3):
+def apply_transition_undersampling(X, y, sampling_rate=100, window_stride=25):
     """
-    Apply NearMiss undersampling to balance the dataset.
+    Apply custom undersampling to balance the dataset by keeping 
+    minority class samples and majority class samples within +/- 2 seconds 
+    of the transition period.
     
     Parameters
     ----------
     X : np.ndarray
-        Feature matrix (n_samples, n_features).
+        Feature matrix.
     y : np.ndarray
-        Label vector (n_samples,).
-    version : int
-        NearMiss version (1, 2, or 3). Default is 3.
-    n_neighbors : int
-        Number of nearest neighbors to use.
-    
+        Label vector.
+    sampling_rate : int
+        Hz, samples per second.
+    window_stride : int
+        Number of original samples between windows.
+        
     Returns
     -------
     X_resampled : np.ndarray
@@ -43,19 +41,39 @@ def apply_nearmiss_undersampling(X, y, version=3, n_neighbors=3):
     method_used : str
         Name of the method actually used.
     """
-    print(f"\n  Applying NearMiss-{version} undersampling...")
+    print(f"\n  Applying Transition-based undersampling (+/- 2s)...")
     print(f"    Before: Class 0 = {np.sum(y == 0)}, Class 1 = {np.sum(y == 1)}")
+    
+    # 2 seconds = 200 raw samples.
+    # If window stride is 25, then 200 samples is 200 / 25 = 8 windows.
+    # We will keep windows that are within 8 windows of any label '1'.
+    
+    windows_to_keep = 8
+    n_samples = len(y)
+    keep_mask = np.zeros(n_samples, dtype=bool)
+    
+    # Minority class indices
+    minority_indices = np.where(y == 1)[0]
+    
+    if len(minority_indices) == 0:
+        # If there are no minority samples, keep everything to avoid empty dataset,
+        # or just keep some default amount. For safety, keep all.
+        keep_mask[:] = True
+    else:
+        # Mark minority indices to be kept
+        keep_mask[minority_indices] = True
+        
+        # Mark +/- windows_to_keep around each minority index
+        for idx in minority_indices:
+            start_idx = max(0, idx - windows_to_keep)
+            end_idx = min(n_samples, idx + windows_to_keep + 1)
+            keep_mask[start_idx:end_idx] = True
 
-    try:
-        nm = NearMiss(version=version, n_neighbors=n_neighbors)
-        X_resampled, y_resampled = nm.fit_resample(X, y)
-        method_used = f"NearMiss-{version}"
-    except Exception as e:
-        print(f"    NearMiss failed ({e}). Falling back to RandomUnderSampler.")
-        rus = RandomUnderSampler(random_state=42)
-        X_resampled, y_resampled = rus.fit_resample(X, y)
-        method_used = "RandomUnderSampler"
-
+    X_resampled = X[keep_mask]
+    y_resampled = y[keep_mask]
+    
+    method_used = "Transition-based (±2s)"
+    
     print(f"    After : Class 0 = {np.sum(y_resampled == 0)}, "
           f"Class 1 = {np.sum(y_resampled == 1)}")
     print(f"    Method: {method_used}")

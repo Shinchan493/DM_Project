@@ -29,7 +29,7 @@ from data_loader import load_dataset, print_dataset_summary
 from feature_extraction import (
     extract_all_windows, print_window_summary, get_feature_names
 )
-from data_balancing import apply_nearmiss_undersampling, print_balance_summary
+from data_balancing import apply_transition_undersampling, print_balance_summary
 from classifiers import get_classifier_configs, train_and_evaluate
 from evaluation import (
     compute_metrics, print_comparison_table, print_detailed_results
@@ -157,7 +157,7 @@ def main():
     # ---------------------------------------------------------------
     # Configuration
     # ---------------------------------------------------------------
-    BASE_DIR = os.path.dirname(os.path.abspath(__file__))
+    BASE_DIR = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
     TRAIN_PATH = os.path.join(BASE_DIR, "DataSet", "Sample_Training")
     TEST_PATH = os.path.join(BASE_DIR, "DataSet", "Sample_Test")
 
@@ -223,14 +223,14 @@ def main():
     print_detailed_results(metrics_no_balance, "WITHOUT Data Balancing")
 
     # ---------------------------------------------------------------
-    # Step 4: Apply Data Balancing (NearMiss-3)
+    # Step 4: Apply Data Balancing (Transition-based)
     # ---------------------------------------------------------------
     print("\n" + "=" * 80, flush=True)
     print("[STEP 4] Applying data balancing technique", flush=True)
     print("=" * 80, flush=True)
 
     X_train_balanced, y_train_balanced, method_name = \
-        apply_nearmiss_undersampling(X_train, y_train)
+        apply_transition_undersampling(X_train, y_train)
 
     print_balance_summary(y_train, y_train_balanced, method_name)
 
@@ -285,6 +285,15 @@ def main():
         results_no_balance, results_balanced,
         y_train, y_test, y_train_balanced, method_name, elapsed
     )
+
+    # --- Print Final Report to Console ---
+    report_path = os.path.join(BASE_DIR, "results_report.txt")
+    if os.path.exists(report_path):
+        print("\n\n" + "*" * 80)
+        print("  FULL RESULTS REPORT (From File)")
+        print("*" * 80 + "\n")
+        with open(report_path, "r", encoding="utf-8") as f:
+            print(f.read())
 
     print("\n" + "=" * 80)
     print("  Pipeline completed successfully!")
