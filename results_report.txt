@@ -1,25 +1,17 @@
 ================================================================================
   TIME-SERIES BINARY CLASSIFICATION — RESULTS REPORT
-  Generated: 2026-03-16 22:58:00
+  Generated: 2026-04-07 03:59:07
 ================================================================================
 
 DATASET SUMMARY
 ----------------------------------------
-  Training files     : 2473 (with class '1': 1862)
-  Training samples   : 1,233,209 (Class 0: 1,095,815 [88.86%], Class 1: 137,394 [11.14%])
-  Test files         : 586 (with class '1': 439)
-  Test samples       : 287,813 (Class 0: 255,077 [88.63%], Class 1: 32,736 [11.37%])
+  Training windows : 45664 (Class 0: 41632, Class 1: 4032)
+  Test windows     : 10641 (Class 0: 9689, Class 1: 952)
 
-  Training windows   : 45,664 (Class 0: 41,632 [91.17%], Class 1: 4,032 [8.83%])
-  Test windows       : 10,641 (Class 0: 9,689 [91.05%], Class 1: 952 [8.95%])
-
-  Feature vector size: 81 features per window (9 channels x 9 statistical features)
-
-DATA BALANCING: NearMiss-3
+DATA BALANCING: Transition-based (±2s)
 ----------------------------------------
-  Before: Class 0 = 41,632, Class 1 = 4,032 (ratio 10.33:1)
-  After : Class 0 = 3,716,  Class 1 = 4,032 (ratio 0.92:1)
-  All minority class samples preserved.
+  Before: Class 0 = 41632, Class 1 = 4032 (ratio 10.33:1)
+  After : Class 0 = 22503, Class 1 = 4032 (ratio 5.58:1)
 
 ================================================================================
   RESULTS: WITHOUT Data Balancing
@@ -27,39 +19,40 @@ DATA BALANCING: NearMiss-3
 
   Classifier               TP     TN     FP     FN       F1  Bal.Acc
   ------------------------------------------------------------------------
-  Random Forest           803   9600     89    149   0.8709   0.9172
-  XGBoost                 827   9604     85    125   0.8873   0.9300
+  Random Forest           805   9616     73    147   0.8798   0.9190
+  XGBoost                 825   9596     93    127   0.8824   0.9285
   SVM (RBF)               844   9587    102    108   0.8894   0.9380
-  KNN                     699   9631     58    253   0.8180   0.8641
+  KNN                     693   9626     63    259   0.8115   0.8607
+
 
   Random Forest
   ----------------------------------------
-  TP: 803  TN: 9600  FP: 89  FN: 149
-  F1 Score: 0.8709  Balanced Accuracy: 0.9172
-  Best Params: {'n_estimators': 100, 'min_samples_split': 5, 'max_depth': None}
-  CV F1 Score: 0.8815
+  TP: 805  TN: 9616  FP: 73  FN: 147
+  F1 Score: 0.8798  Balanced Accuracy: 0.919
+  Best Params: {'n_estimators': 200, 'min_samples_split': 2, 'max_depth': 20}
+  CV F1 Score: 0.8808
   Confusion Matrix:
     Predicted ->   0      1
-    Actual 0   [ 9600     89]
-    Actual 1   [  149    803]
+    Actual 0   [ 9616     73]
+    Actual 1   [  147    805]
 
   XGBoost
   ----------------------------------------
-  TP: 827  TN: 9604  FP: 85  FN: 125
-  F1 Score: 0.8873  Balanced Accuracy: 0.9300
-  Best Params: {'n_estimators': 200, 'max_depth': 10, 'learning_rate': 0.1}
-  CV F1 Score: 0.8940
+  TP: 825  TN: 9596  FP: 93  FN: 127
+  F1 Score: 0.8824  Balanced Accuracy: 0.9285
+  Best Params: {'n_estimators': 100, 'max_depth': 6, 'learning_rate': 0.1}
+  CV F1 Score: 0.8852
   Confusion Matrix:
     Predicted ->   0      1
-    Actual 0   [ 9604     85]
-    Actual 1   [  125    827]
+    Actual 0   [ 9596     93]
+    Actual 1   [  127    825]
 
   SVM (RBF)
   ----------------------------------------
   TP: 844  TN: 9587  FP: 102  FN: 108
-  F1 Score: 0.8894  Balanced Accuracy: 0.9380
-  Best Params: {'gamma': 'scale', 'C': 10}
-  CV F1 Score: 0.8932
+  F1 Score: 0.8894  Balanced Accuracy: 0.938
+  Best Params: {'gamma': 'auto', 'C': 10}
+  CV F1 Score: 0.8896
   Confusion Matrix:
     Predicted ->   0      1
     Actual 0   [ 9587    102]
@@ -67,69 +60,70 @@ DATA BALANCING: NearMiss-3
 
   KNN
   ----------------------------------------
-  TP: 699  TN: 9631  FP: 58  FN: 253
-  F1 Score: 0.8180  Balanced Accuracy: 0.8641
-  Best Params: {'weights': 'distance', 'n_neighbors': 3, 'metric': 'manhattan'}
-  CV F1 Score: 0.8456
+  TP: 693  TN: 9626  FP: 63  FN: 259
+  F1 Score: 0.8115  Balanced Accuracy: 0.8607
+  Best Params: {'weights': 'distance', 'n_neighbors': 3, 'metric': 'euclidean'}
+  CV F1 Score: 0.8302
   Confusion Matrix:
     Predicted ->   0      1
-    Actual 0   [ 9631     58]
-    Actual 1   [  253    699]
+    Actual 0   [ 9626     63]
+    Actual 1   [  259    693]
 
 ================================================================================
-  RESULTS: WITH Data Balancing (NearMiss-3)
+  RESULTS: WITH Data Balancing
 ================================================================================
 
   Classifier               TP     TN     FP     FN       F1  Bal.Acc
   ------------------------------------------------------------------------
-  Random Forest           860   9483    206     92   0.8523   0.9411
-  XGBoost                 865   9522    167     87   0.8720   0.9457
-  SVM (RBF)               851   9261    428    101   0.7629   0.9249
-  KNN                     766   9579    110    186   0.8381   0.8966
+  Random Forest           855   9308    381     97   0.7815   0.9294
+  XGBoost                 857   9353    336     95   0.7991   0.9328
+  SVM (RBF)               858   8895    794     94   0.6590   0.9097
+  KNN                     729   9216    473    223   0.6769   0.8585
+
 
   Random Forest
   ----------------------------------------
-  TP: 860  TN: 9483  FP: 206  FN: 92
-  F1 Score: 0.8523  Balanced Accuracy: 0.9411
-  Best Params: {'n_estimators': 100, 'min_samples_split': 5, 'max_depth': None}
-  CV F1 Score: 0.9022
+  TP: 855  TN: 9308  FP: 381  FN: 97
+  F1 Score: 0.7815  Balanced Accuracy: 0.9294
+  Best Params: {'n_estimators': 200, 'min_samples_split': 2, 'max_depth': 20}
+  CV F1 Score: 0.8947
   Confusion Matrix:
     Predicted ->   0      1
-    Actual 0   [ 9483    206]
-    Actual 1   [   92    860]
+    Actual 0   [ 9308    381]
+    Actual 1   [   97    855]
 
   XGBoost
   ----------------------------------------
-  TP: 865  TN: 9522  FP: 167  FN: 87
-  F1 Score: 0.8720  Balanced Accuracy: 0.9457
-  Best Params: {'n_estimators': 200, 'max_depth': 10, 'learning_rate': 0.1}
-  CV F1 Score: 0.9064
+  TP: 857  TN: 9353  FP: 336  FN: 95
+  F1 Score: 0.7991  Balanced Accuracy: 0.9328
+  Best Params: {'n_estimators': 100, 'max_depth': 6, 'learning_rate': 0.1}
+  CV F1 Score: 0.8981
   Confusion Matrix:
     Predicted ->   0      1
-    Actual 0   [ 9522    167]
-    Actual 1   [   87    865]
+    Actual 0   [ 9353    336]
+    Actual 1   [   95    857]
 
   SVM (RBF)
   ----------------------------------------
-  TP: 851  TN: 9261  FP: 428  FN: 101
-  F1 Score: 0.7629  Balanced Accuracy: 0.9249
-  Best Params: {'gamma': 'scale', 'C': 10}
-  CV F1 Score: 0.9051
+  TP: 858  TN: 8895  FP: 794  FN: 94
+  F1 Score: 0.659  Balanced Accuracy: 0.9097
+  Best Params: {'gamma': 'auto', 'C': 10}
+  CV F1 Score: 0.8922
   Confusion Matrix:
     Predicted ->   0      1
-    Actual 0   [ 9261    428]
-    Actual 1   [  101    851]
+    Actual 0   [ 8895    794]
+    Actual 1   [   94    858]
 
   KNN
   ----------------------------------------
-  TP: 766  TN: 9579  FP: 110  FN: 186
-  F1 Score: 0.8381  Balanced Accuracy: 0.8966
-  Best Params: {'weights': 'distance', 'n_neighbors': 5, 'metric': 'manhattan'}
-  CV F1 Score: 0.8668
+  TP: 729  TN: 9216  FP: 473  FN: 223
+  F1 Score: 0.6769  Balanced Accuracy: 0.8585
+  Best Params: {'weights': 'distance', 'n_neighbors': 3, 'metric': 'euclidean'}
+  CV F1 Score: 0.8451
   Confusion Matrix:
     Predicted ->   0      1
-    Actual 0   [ 9579    110]
-    Actual 1   [  186    766]
+    Actual 0   [ 9216    473]
+    Actual 1   [  223    729]
 
 ################################################################################
   COMPARATIVE SUMMARY
@@ -138,9 +132,9 @@ DATA BALANCING: NearMiss-3
   Classifier                --- Without Balancing ---         --- With Balancing ---
                                F1    Bal.Acc     |         F1    Bal.Acc
   ---------------------------------------------------------------------------
-  Random Forest            0.8709     0.9172     |     0.8523     0.9411
-  XGBoost                  0.8873     0.9300     |     0.8720     0.9457
-  SVM (RBF)                0.8894     0.9380     |     0.7629     0.9249
-  KNN                      0.8180     0.8641     |     0.8381     0.8966
+  Random Forest            0.8798     0.9190   |      0.7815     0.9294
+  XGBoost                  0.8824     0.9285   |      0.7991     0.9328
+  SVM (RBF)                0.8894     0.9380   |      0.6590     0.9097
+  KNN                      0.8115     0.8607   |      0.6769     0.8585
 
-  Total execution time: 1410.7 seconds (23.5 min)
+  Total execution time: 556.4s (9.3 min)
